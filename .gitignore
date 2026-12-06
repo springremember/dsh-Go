@@ -46,3 +46,11 @@ site/build/
 runtime/ohos/process/build/
 # NodeMobile, the runtime archive and addon sources: tooling/ios/prepare-engine.sh
 app/ios/Engine/
+
+# Deployment values (relay origin, port, certificate pin)
+app/lib/net/relay_config.dart
+
+# Build-time signing material and deployment config
+app/android/key.properties
+app/android/*.jks
+app/android/app/*.jks
