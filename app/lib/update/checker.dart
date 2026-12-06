@@ -56,7 +56,13 @@ class UpdateChecker {
 
   static const _timeout = Duration(seconds: 12);
 
+  /// Custom (self-hosted) builds must never offer the upstream APK: installing
+  /// it would replace this build with one that has no relay configuration.
+  /// Opt back in with --dart-define=DSH_UPDATE_CHECKS=true.
+  static const updatesEnabled = bool.fromEnvironment('DSH_UPDATE_CHECKS', defaultValue: false);
+
   Future<CheckResult> check({String? preferred}) async {
+    if (!updatesEnabled) return const CheckFailed(CheckFailure.noRelease);
     final endpoints = sources.metadataEndpoints(preferred: preferred);
     final attempts = <(String, CheckFailure)>[];
     CheckFound? latest;
