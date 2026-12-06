@@ -57,3 +57,6 @@ app/android/app/*.jks
 
 # JVM heap dumps from OOM builds
 app/android/*.hprof
+
+# NAS build outputs kept next to the source tree
+/_artifacts/
