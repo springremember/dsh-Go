@@ -54,3 +54,6 @@ app/lib/net/relay_config.dart
 app/android/key.properties
 app/android/*.jks
 app/android/app/*.jks
+
+# JVM heap dumps from OOM builds
+app/android/*.hprof
