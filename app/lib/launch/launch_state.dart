@@ -202,6 +202,10 @@ enum LaunchPhase {
 
 /// The launch screen of this run: one per cold start ([current]), driven by the overlay
 /// (lib/ui/launch/launch_overlay.dart), the native side and RootGate's [ready].
+/// Self-hosted builds open straight into the app: the launch motion is skipped
+/// instead of playing the whale (or a custom clip) first.
+const skipLaunchMotion = bool.fromEnvironment('DSH_SKIP_LAUNCH_MOTION', defaultValue: true);
+
 class LaunchController extends ChangeNotifier {
   LaunchController({
     required this.snapshot,
@@ -297,6 +301,7 @@ class LaunchController extends ChangeNotifier {
       channel.listen(controller.handOver);
       if (custom != null) unawaited(controller.openMedia(screen ?? _screen()));
       active.value = controller;
+      if (skipLaunchMotion) controller.skip();
       return controller;
     } catch (_) {
       unawaited(channel.done());
