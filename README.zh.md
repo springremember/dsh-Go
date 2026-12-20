@@ -13,6 +13,8 @@
   基于 DeepSeek Harness 的社区客户端，也支持接入其他编码 Agent，覆盖 <b>Android · iOS · 鸿蒙 · Windows · Linux</b>（<a href="docs/guide/README.md">使用指南</a> · <a href="docs/architecture.md">架构地图</a>）。
 </p>
 
+> **自建中继定制版**：默认中继、私有 CA 信任、签名与构建步骤，见 [docs/SELF-HOSTED-BUILD.md](docs/SELF-HOSTED-BUILD.md)。
+
 <p align="center">
   <a href="https://github.com/ccch1mneyyy/dsh-go/releases/latest"><img alt="Android 8+" src="https://img.shields.io/badge/Android-8%2B-4B67B4?style=flat-square&logo=android&logoColor=white&labelColor=2B3245"></a>
   <a href="app/ios/README.md"><img alt="iOS 15+" src="https://img.shields.io/badge/iOS-15%2B-4B67B4?style=flat-square&logo=apple&logoColor=white&labelColor=2B3245"></a>

@@ -16,6 +16,7 @@ import 'diagnostics/app_error_log.dart';
 import 'feel/feel.dart';
 import 'launch/launch_state.dart';
 import 'links/page_links.dart' show registerPageLink, tavernPageLink;
+import 'net/relay_tls.dart' show installRelayTrust;
 import 'runtime/local_paths.dart';
 import 'state/agent_backend_state.dart' show AgentBackendChoiceController;
 import 'state/hosts_state.dart' show HostRef;
@@ -32,6 +33,9 @@ Future<void> main([List<String> args = const []]) => runWithFrameProbe(() => _st
 Future<void> _startApp([List<String> args = const []]) async {
   if (!frameProbeEnabled) SteadyFrameBinding();
   WidgetsFlutterBinding.ensureInitialized();
+  // The self-hosted relay's certificate comes from a private CA; trust it for
+  // dart:io HTTP and WebSockets before any network code runs.
+  await installRelayTrust();
   appErrorCapture.install();
   // The first frame is already in the chosen language (设置 → 语言), and is the launch
   // window's own picture (启动画面, lib/launch/launch_state.dart).

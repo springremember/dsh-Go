@@ -8,6 +8,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../desktop/platform.dart';
 import '../l10n/l10n.dart';
+import '../net/relay_config.dart';
 import '../remote/link_status.dart';
 import '../remote/relay/dsh_remote_backend.dart';
 import 'android_features.dart';
@@ -541,7 +542,7 @@ class _RelayServerActions {
   }
 }
 
-const defaultRelayServer = 'https://dsh.r2049.cn';
+const defaultRelayServer = relayServerUrl;
 
 final relayServerProvider = NotifierProvider<RelayServerController, String?>(RelayServerController.new);
 
@@ -551,7 +552,7 @@ final relayBackendProvider = Provider<RelayBackend>((ref) {
   final history = ref.read(remoteCompactHistoryProvider.notifier);
   final backend = DshRemoteRelayBackend(
     secrets: ref.watch(secretStoreProvider),
-    serverUrl: ref.watch(relayServerProvider),
+    serverUrl: ref.watch(relayServerProvider) ?? defaultRelayServer,
     clientVersion: AppInfo.version.split('+').first,
     // flutter_webrtc has no HarmonyOS implementation: straight to the relay,
     // not two handshakes that fail on the way there.

@@ -13,6 +13,8 @@
   A community client for DeepSeek Harness and other coding agents, on <b>Android · iOS · HarmonyOS · Windows · Linux</b> (<a href="docs/guide/README.md">user guide</a> · <a href="docs/architecture.md">architecture</a>).
 </p>
 
+> **Self-hosted relay build**: default relay, private CA trust, signing and build steps — see [docs/SELF-HOSTED-BUILD.md](docs/SELF-HOSTED-BUILD.md).
+
 <p align="center">
   <a href="https://github.com/ccch1mneyyy/dsh-go/releases/latest"><img alt="Android 8+" src="https://img.shields.io/badge/Android-8%2B-4B67B4?style=flat-square&logo=android&logoColor=white&labelColor=2B3245"></a>
   <a href="app/ios/README.md"><img alt="iOS 15+" src="https://img.shields.io/badge/iOS-15%2B-4B67B4?style=flat-square&logo=apple&logoColor=white&labelColor=2B3245"></a>

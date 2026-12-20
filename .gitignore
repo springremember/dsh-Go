@@ -52,3 +52,14 @@ runtime/ohos/process/build/
 # NodeMobile, the runtime archive and addon sources: tooling/ios/prepare-engine.sh
 app/ios/Engine/
 tooling/.node-cache/
+
+# NAS build outputs kept next to the source tree
+/_artifacts/
+# Deployment values (relay origin, port, certificate pin)
+app/lib/net/relay_config.dart
+# Build-time signing material
+app/android/key.properties
+app/android/*.jks
+app/android/app/*.jks
+# JVM heap dumps from OOM builds
+app/android/*.hprof
