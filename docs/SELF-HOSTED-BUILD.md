@@ -1,6 +1,6 @@
 # 自建中继定制版构建指南
 
-本文面向 `springremember/dsh-Go` 这个 fork：在 **官方 1.7.0 源码** 基础上，把默认远程中继改成自建服务器（纯 IP + 自定义端口 + 私有 CA），并关闭应用内自动更新。
+本文面向 `springremember/dsh-Go` 这个 fork：在 **上游 2.2.0 源码** 基础上，把默认远程中继改成自建服务器（纯 IP + 自定义端口 + 私有 CA），并关闭应用内自动更新。
 
 上游源码、运行时与许可仍归原作者；本仓库只保留部署侧的改动。
 
@@ -180,7 +180,7 @@ keytool -printcert -jarfile app-arm64-release.apk
 
 期望：
 
-- `versionName='1.7.0'`，`versionCode` 为构建分钟（形如 `1206xxxx`），大于手机已装版本；
+- `versionName='2.2.0'`，`versionCode` 为构建分钟（形如 `1206xxxx`），大于手机已装版本；
 - 证书 SHA-256 与 `dsh-go-fixed.jks` 一致；
 - 包内含 `assets/flutter_assets/assets/dsh_relay_ca.crt` 与 `assets/runtime/rootfs-arm64-v8a.tar.xz`；
 - `lib/arm64-v8a/libapp.so` 里能检索到中继地址（该值来自本地 `relay_config.dart`）。
